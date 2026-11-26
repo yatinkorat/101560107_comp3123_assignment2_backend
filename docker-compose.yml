@@ -1,0 +1,94 @@
+# COMP3123 Assignment 2 - full stack with one command:
+#
+#   docker compose up --build
+#
+# Expects the frontend repo cloned NEXT TO this backend repo:
+#   <parent>/101560107_comp3123_assignment2_backend   (this file)
+#   <parent>/101560107_comp3123_assignment2_reactjs
+#
+# Secrets are NOT written here. Docker Compose reads them from the ".env" file
+# in this folder (copy .env.example to .env first).
+#
+#   Frontend       http://localhost:3000
+#   Backend API    http://localhost:5000   (health: http://localhost:5000/health)
+#   mongo-express  http://localhost:8085
+#   MongoDB        internal only (not published to the host)
+
+name: comp3123-assignment2
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "8085:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/
+      ME_CONFIG_BASICAUTH: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USER:-admin}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD:?Set MONGO_EXPRESS_PASSWORD in .env}
+
+  backend:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      # Service name "mongo" is the hostname inside the compose network
+      MONGODB_URI: mongodb://mongo:27017/comp3123_assignment2
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      CORS_ORIGIN: http://localhost:3000
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      AUTH_RATE_LIMIT_WINDOW_MINUTES: ${AUTH_RATE_LIMIT_WINDOW_MINUTES:-15}
+      API_RATE_LIMIT_MAX: ${API_RATE_LIMIT_MAX:-300}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-2}
+    volumes:
+      # Uploaded pictures and logs survive container rebuilds
+      - uploads_data:/app/uploads
+      - backend_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ../101560107_comp3123_assignment2_reactjs
+      args:
+        # The browser calls the API on the host's published port
+        VITE_API_BASE_URL: http://localhost:5000
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  mongo_data:
+  uploads_data:
+  backend_logs:
