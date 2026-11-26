@@ -1,0 +1,20 @@
+{"database":"comp3123_assignment2","level":"info","message":"MongoDB connected","timestamp":"2026-11-26T11:49:10.228Z"}
+{"corsOrigins":["http://localhost:3000"],"env":"production","level":"info","message":"Server started","port":5000,"timestamp":"2026-11-26T11:49:10.236Z"}
+{"fields":["username","email","password"],"level":"warn","message":"Validation failed","method":"POST","path":"/api/v1/user/signup","timestamp":"2026-11-26T11:49:23.259Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-11-26T11:49:23.660Z","userId":"6b081cc22671c02490ba5b8e"}
+{"level":"info","message":"Login successful","timestamp":"2026-11-26T11:49:24.059Z","userId":"6b081cc32671c02490ba5b91"}
+{"by":"email","level":"warn","message":"Login failed: invalid credentials","timestamp":"2026-11-26T11:49:24.467Z"}
+{"fields":[""],"level":"warn","message":"Validation failed","method":"POST","path":"/api/v1/user/login","timestamp":"2026-11-26T11:49:24.473Z"}
+{"employeeId":"6b081cc42671c02490ba5b97","level":"info","message":"Employee created","timestamp":"2026-11-26T11:49:24.501Z","userId":"6b081cc22671c02490ba5b8e"}
+{"employeeId":"6b081cc42671c02490ba5b9b","level":"info","message":"Employee created","timestamp":"2026-11-26T11:49:24.578Z","userId":"6b081cc22671c02490ba5b8e"}
+{"fields":["salary","date_of_joining","user"],"level":"warn","message":"Validation failed","method":"POST","path":"/api/v1/emp/employees","timestamp":"2026-11-26T11:49:24.585Z"}
+{"level":"warn","message":"Upload rejected","reason":"Profile picture must be a JPEG, PNG, or WebP image.","timestamp":"2026-11-26T11:49:24.634Z","userId":"6b081cc22671c02490ba5b8e"}
+{"level":"warn","message":"Upload rejected: content is not a real image","timestamp":"2026-11-26T11:49:24.689Z","userId":"6b081cc22671c02490ba5b8e"}
+{"level":"warn","message":"Upload rejected","reason":"LIMIT_FILE_SIZE","timestamp":"2026-11-26T11:49:24.759Z","userId":"6b081cc22671c02490ba5b8e"}
+{"employeeId":"6b081cc42671c02490ba5b9d","level":"info","message":"Employee created","timestamp":"2026-11-26T11:49:24.777Z","userId":"6b081cc32671c02490ba5b91"}
+{"department":"engin","level":"info","message":"Employee search","position":"","results":1,"timestamp":"2026-11-26T11:49:24.798Z","userId":"6b081cc22671c02490ba5b8e"}
+{"department":"ENG","level":"info","message":"Employee search","position":"developer","results":1,"timestamp":"2026-11-26T11:49:24.808Z","userId":"6b081cc22671c02490ba5b8e"}
+{"department":".*","level":"info","message":"Employee search","position":"","results":0,"timestamp":"2026-11-26T11:49:24.824Z","userId":"6b081cc22671c02490ba5b8e"}
+{"department":"Nope","level":"info","message":"Employee search","position":"","results":0,"timestamp":"2026-11-26T11:49:24.835Z","userId":"6b081cc22671c02490ba5b8e"}
+{"fields":[""],"level":"warn","message":"Validation failed","method":"GET","path":"/api/v1/emp/employees/search","timestamp":"2026-11-26T11:49:24.840Z"}
+{"department":"Engineering","level":"info","message":"Employee search","position":"","results":1,"timestamp":"2026-11-26T11:49:24.854Z","userId":"6b081cc32671c02490ba5b91"}
