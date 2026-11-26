@@ -1,2 +1,20 @@
 node_modules/
 .env
+.env.*
+!.env.example
+
+# Logs (folder kept with .gitkeep; a sample log is in docs/)
+logs/*
+!logs/.gitkeep
+*.log
+!docs/sample-app.log
+
+# Uploaded profile pictures (folder kept with .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
